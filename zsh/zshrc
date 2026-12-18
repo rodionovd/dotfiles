@@ -1,12 +1,3 @@
-#
-# Locale
-#
-export LC_CTYPE="UTF-8"
-export LANG=en_US.UTF-8
-
-#
-# Common
-#
 export EDITOR="code --wait"
 
 #
@@ -32,9 +23,8 @@ plugins=()
 source $ZSH/oh-my-zsh.sh
 
 #
-# Various autocomplete options
-
-# killall autocomplete
+# killall(1) autocomplete
+#
 zstyle ':completion:*:processes' command 'ps -ax'
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;32'
 zstyle ':completion:*:kill:*'   force-list always
