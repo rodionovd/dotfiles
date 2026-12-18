@@ -17,7 +17,7 @@ bureau_git_info () {
 
 bureau_git_status() {
   local result gitstatus
-  gitstatus="$(command git status --porcelain -b 2>/dev/null)"
+  gitstatus="$(command git status --porcelain --untracked-files=no -b 2>/dev/null)"
 
   # check if there are dirty files
   local gitfiles="$(tail -n +2 <<< "$gitstatus")"
@@ -49,7 +49,7 @@ bureau_git_prompt() {
     output="$gitstatus $output"
   fi
 
-  echo "${ZSH_THEME_GIT_PROMPT_PREFIX}${output}${ZSH_THEME_GIT_PROMPT_SUFFIX}"
+  print -rn -- "${ZSH_THEME_GIT_PROMPT_PREFIX}${output}${ZSH_THEME_GIT_PROMPT_SUFFIX}"
 }
 
 
@@ -90,7 +90,12 @@ bureau_precmd () {
 
 setopt prompt_subst
 PROMPT='$_LIBERTY '
-RPROMPT='$(bureau_git_prompt)'
+if (( $+functions[_omz_register_handler] )); then
+  _omz_register_handler bureau_git_prompt
+  RPROMPT='${_OMZ_ASYNC_OUTPUT[bureau_git_prompt]}'
+else
+  RPROMPT='$(bureau_git_prompt)'
+fi
 
 autoload -U add-zsh-hook
 add-zsh-hook precmd bureau_precmd
