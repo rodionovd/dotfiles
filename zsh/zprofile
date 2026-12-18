@@ -1,0 +1,7 @@
+#
+# PATH
+# 
+export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# + Rust
+export PATH="$(brew --prefix rustup)/bin:$PATH"
